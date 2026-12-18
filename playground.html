@@ -143,6 +143,33 @@
       font-size: inherit;
       caret-color: #32d74b;
     }
+
+    @media (max-width: 800px) {
+      .playground-page {
+        padding: 16px;
+      }
+
+      .top-dock {
+        margin-bottom: 20px;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .postit-note {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 0 auto 16px;
+      }
+
+      .terminal-wrap {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body class="playground-page">
@@ -175,8 +202,8 @@
     </a>
     <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Meeting+with+Kagan+Mert" target="_blank" rel="noreferrer" class="dock-item" data-label="Book a Meeting">
       <span class="dock-app-icon dock-calendar">
-        <span class="dock-cal-top">DEC</span>
-        <span class="dock-cal-num">18</span>
+        <span class="dock-cal-top" id="dock-cal-month">ARA</span>
+        <span class="dock-cal-num" id="dock-cal-day">18</span>
       </span>
       <span class="dock-text">Book a Meeting</span>
     </a>
@@ -246,6 +273,7 @@
     function makeDraggable(el, handle = el) {
       let startX = 0, startY = 0, origLeft = 0, origTop = 0, dragging = false;
       handle.addEventListener("pointerdown", (e) => {
+        if (window.innerWidth < 800) return;
         dragging = true;
         handle.setPointerCapture(e.pointerId);
         const rect = el.getBoundingClientRect();
@@ -275,6 +303,13 @@
     const postit = document.getElementById("postit-note");
     if (termWrap && termHandle) makeDraggable(termWrap, termHandle);
     if (postit) makeDraggable(postit);
+
+    const dockMonths = ["OCA", "ŞUB", "MAR", "NİS", "MAY", "HAZ", "TEM", "AĞU", "EYL", "EKİ", "KAS", "ARA"];
+    const dockNow = new Date();
+    const dockMonth = document.getElementById("dock-cal-month");
+    const dockDay = document.getElementById("dock-cal-day");
+    if (dockMonth) dockMonth.textContent = dockMonths[dockNow.getMonth()];
+    if (dockDay) dockDay.textContent = String(dockNow.getDate());
 
     input.addEventListener("keydown", (e) => {
       if (e.key !== "Enter") return;

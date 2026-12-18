@@ -123,6 +123,30 @@ a {
   color: #000000;
 }
 
+.desktop-widgets,
+.desktop-folders {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.desktop-widgets .widget,
+.desktop-folders .mac-folder-link {
+  pointer-events: auto;
+}
+
+.desktop-widgets .widget-clock { top: 24px; left: 24px; }
+.desktop-widgets .widget-calendar { top: 24px; left: 192px; }
+.desktop-widgets .widget-spotify { top: 24px; left: 360px; }
+.desktop-widgets .widget-weather { top: 192px; left: 24px; }
+.desktop-widgets .widget-photo { top: 360px; left: 24px; }
+
+.desktop-folders .mac-folder-link:nth-child(1) { top: 28px; right: 28px; }
+.desktop-folders .mac-folder-link:nth-child(2) { top: 118px; right: 28px; }
+.desktop-folders .mac-folder-link:nth-child(3) { top: 208px; right: 28px; }
+.desktop-folders .mac-folder-link:nth-child(4) { top: 298px; right: 28px; }
+.desktop-folders .mac-folder-link:nth-child(5) { top: 388px; right: 28px; }
+
 /* Draggable Widgets (Apple Widget Style) */
 .widget {
   position: absolute;
@@ -695,6 +719,13 @@ a {
   letter-spacing: -0.03em;
 }
 
+.section-note {
+  margin: -28px auto 36px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* ROW 3: Achievements */
 .achievements-grid {
   display: grid;
@@ -798,8 +829,10 @@ a {
 /* ROW 5: Scroll-Triggered Stacked Folders */
 .row-folders-scroll {
   position: relative;
-  height: 260vh;
-  background: #fafafa;
+  height: 240vh;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.7), transparent 55%),
+    #e7e7ec;
   border-bottom: 1px solid var(--border);
 }
 
@@ -811,23 +844,40 @@ a {
   align-items: center;
   justify-content: center;
   padding: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .stack-folder {
   position: absolute;
-  width: 98vw;
-  height: 86vh;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.1);
+  width: min(560px, calc(100vw - 40px));
+  min-height: 300px;
+  padding: 34px 16px 16px;
+  border-radius: 4px 26px 26px 26px;
+  background: linear-gradient(180deg, #8ecdff 0%, #4da3ff 28%, #2b7de9 100%);
+  border: 1px solid rgba(18, 92, 176, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 22px 48px rgba(24, 78, 150, 0.22);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: stretch;
+  top: 50%;
+  left: 50%;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-  transform: translateY(110vh) scale(0.95);
+  transform: translate(-50%, calc(-50% + 72vh)) scale(0.96);
   opacity: 0;
+}
+
+.stack-folder::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: 0;
+  width: min(240px, 70%);
+  height: 28px;
+  border-radius: 12px 14px 0 0;
+  background: linear-gradient(180deg, #c5e6ff 0%, #6eb6ff 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .stack-folder.is-visible {
@@ -835,47 +885,56 @@ a {
 }
 
 .stack-folder[data-step="1"].is-visible {
-  transform: translateY(-24px) scale(0.94);
+  transform: translate(-50%, calc(-50% + 42px)) scale(0.92);
   z-index: 1;
 }
 
 .stack-folder[data-step="2"].is-visible {
-  transform: translateY(-8px) scale(0.96);
+  transform: translate(-50%, calc(-50% + 14px)) scale(0.95);
   z-index: 2;
 }
 
 .stack-folder[data-step="3"].is-visible {
-  transform: translateY(8px) scale(0.98);
+  transform: translate(-50%, calc(-50% - 14px)) scale(0.98);
   z-index: 3;
 }
 
 .stack-folder[data-step="4"].is-visible {
-  transform: translateY(24px) scale(1);
+  transform: translate(-50%, calc(-50% - 42px)) scale(1);
   z-index: 4;
 }
 
 .stack-folder-tab {
-  display: inline-block;
-  padding: 8px 18px;
-  border-radius: 12px 12px 0 0;
-  background: var(--folder-blue);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  margin-left: 20px;
-  transform: translateY(-100%);
   position: absolute;
-  top: 0;
-  left: 0;
+  top: -18px;
+  left: 14px;
+  z-index: 2;
+  max-width: calc(100% - 36px);
+  padding: 0;
+  background: none;
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(10, 50, 110, 0.25);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .stack-folder-body {
-  padding: 48px 56px;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 28px 28px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 18px rgba(16, 70, 140, 0.12);
 }
 
 .stack-folder-body h3 {
-  margin: 0 0 14px;
-  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  margin: 0 0 10px;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
   font-weight: 700;
   letter-spacing: -0.03em;
 }
@@ -883,8 +942,8 @@ a {
 .stack-folder-body p {
   margin: 0;
   color: var(--muted);
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
-  max-width: 640px;
+  font-size: 15px;
+  max-width: 46ch;
 }
 
 /* ROW 6: Venture studio & portfolio work */
@@ -1156,61 +1215,123 @@ a {
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .desktop-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    height: auto;
+    padding: 12px 16px 28px;
+    overflow: visible;
+  }
+
+  .hero-center {
+    position: relative;
+    inset: auto;
+    padding: 28px 8px 12px;
+  }
+
+  .desktop-widgets,
+  .desktop-folders {
+    position: relative;
+    inset: auto;
+  }
+
+  .desktop-widgets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: min(560px, 100%);
+    margin: 0 auto;
+    pointer-events: auto;
+  }
+
+  .desktop-widgets .widget,
+  .desktop-folders .mac-folder-link {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+  }
+
+  .desktop-widgets .widget-clock,
+  .desktop-widgets .widget-calendar {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+  }
+
+  .desktop-widgets .widget-spotify,
+  .desktop-widgets .widget-weather {
+    grid-column: 1 / -1;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 148px;
+  }
+
+  .desktop-widgets .widget-photo {
+    grid-column: 1 / -1;
+    width: min(200px, 100%) !important;
+    height: 168px !important;
+  }
+
+  .desktop-folders {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    width: min(560px, 100%);
+    margin: 16px auto 0;
+    pointer-events: auto;
+  }
+
+  .macos-dock {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    margin: 20px auto 0;
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 960px) {
   .achievements-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .desktop-folders {
-    right: 16px;
-    gap: 12px;
-  }
-
-  .widget {
-    width: 196px;
-  }
 }
 
 @media (max-width: 680px) {
-  .desktop-stage {
-    min-height: 760px;
-  }
-
-  .hero-center {
-    align-items: flex-start;
-    padding-top: 44px;
-  }
-
-  .desktop-folders {
-    flex-direction: row;
-    top: auto;
-    bottom: 92px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    gap: 10px;
-  }
-
   .mac-folder-link {
-    width: 56px;
-    font-size: 10px;
+    width: 64px;
+    font-size: 11px;
   }
 
   .mac-folder-icon {
-    width: 44px;
-    height: 32px;
+    width: 48px;
+    height: 36px;
   }
 
   .macos-dock {
-    max-width: calc(100vw - 24px);
     overflow-x: auto;
     gap: 4px;
     padding: 6px 8px;
   }
 
-  .dock-text {
-    display: none;
+  .stack-folder {
+    min-height: 0;
+    padding: 30px 12px 12px;
   }
+
+  .stack-folder-body {
+    padding: 20px 18px;
+  }
+
+  .stack-folder[data-step="1"].is-visible { transform: translate(-50%, calc(-50% + 28px)) scale(0.94); }
+  .stack-folder[data-step="2"].is-visible { transform: translate(-50%, calc(-50% + 10px)) scale(0.96); }
+  .stack-folder[data-step="3"].is-visible { transform: translate(-50%, calc(-50% - 8px)) scale(0.98); }
+  .stack-folder[data-step="4"].is-visible { transform: translate(-50%, calc(-50% - 26px)) scale(1); }
 
   .achievements-grid {
     grid-template-columns: 1fr;

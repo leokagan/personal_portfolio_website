@@ -31,7 +31,8 @@
         </div>
 
         <!-- Top-Left Row: 1. Analog Wall Clock, 2. Calendar, 3. Music (Manifest - Tralala) -->
-        <div class="widget widget-clock" data-draggable style="top: 24px; left: 24px;">
+        <div class="desktop-widgets">
+        <div class="widget widget-clock" data-draggable>
           <div class="analog-clock">
             <div class="clock-mark mark-12"></div>
             <div class="clock-mark mark-3"></div>
@@ -44,18 +45,18 @@
           </div>
         </div>
 
-        <div class="widget widget-calendar" data-draggable style="top: 24px; left: 192px;">
+        <div class="widget widget-calendar" data-draggable>
           <div class="cal-widget-header">
             <span class="cal-widget-weekday" id="cal-weekday">CUMA 18</span>
             <span class="cal-widget-month" id="cal-month">Aralık</span>
           </div>
           <div class="cal-grid-days">
-            <span>P</span><span>S</span><span>Ç</span><span>P</span><span>C</span><span>C</span><span>P</span>
+            <span>Pt</span><span>Sa</span><span>Ça</span><span>Pe</span><span>Cu</span><span>Ct</span><span>Pz</span>
           </div>
           <div class="cal-grid-dates" id="cal-grid-dates"></div>
         </div>
 
-        <div class="widget widget-spotify" data-draggable style="top: 24px; left: 360px;">
+        <div class="widget widget-spotify" data-draggable>
           <div class="widget-header">
             <span class="widget-dot spotify-dot"></span>
             <span class="widget-label">Spotify</span>
@@ -76,7 +77,7 @@
         </div>
 
         <!-- Bottom-Left: Weather (Weekly), then Photo below it -->
-        <div class="widget widget-weather" data-draggable style="top: 192px; left: 24px;">
+        <div class="widget widget-weather" data-draggable>
           <div class="weather-top">
             <div>
               <div class="widget-label">Bursa</div>
@@ -90,34 +91,37 @@
           <div class="weather-week" id="weather-week"></div>
         </div>
 
-        <div class="widget widget-photo" data-draggable style="top: 360px; left: 24px;">
+        <div class="widget widget-photo" data-draggable>
           <div class="widget-photo-frame">
             <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80" alt="Kağan Mert Workspace" draggable="false" />
           </div>
-          <div class="widget-photo-caption">Bursa, TR · 2026</div>
+          <div class="widget-photo-caption">Workspace · 2026</div>
+        </div>
         </div>
 
         <!-- Right: 5 Draggable macOS Folders (Links) -->
-        <a href="#work" class="mac-folder-link" data-draggable style="top: 28px; right: 28px;">
+        <div class="desktop-folders">
+        <a href="#work" class="mac-folder-link" data-draggable>
           <div class="mac-folder-icon"></div>
           <span>Projects</span>
         </a>
-        <a href="#achievements" class="mac-folder-link" data-draggable style="top: 118px; right: 28px;">
+        <a href="#achievements" class="mac-folder-link" data-draggable>
           <div class="mac-folder-icon"></div>
           <span>Focus</span>
         </a>
-        <a href="#press" class="mac-folder-link" data-draggable style="top: 208px; right: 28px;">
+        <a href="#press" class="mac-folder-link" data-draggable>
           <div class="mac-folder-icon"></div>
           <span>Press</span>
         </a>
-        <a href="#playground" class="mac-folder-link" data-draggable style="top: 298px; right: 28px;">
+        <a href="#playground" class="mac-folder-link" data-draggable>
           <div class="mac-folder-icon"></div>
           <span>Playground</span>
         </a>
-        <a href="#contact" class="mac-folder-link" data-draggable style="top: 388px; right: 28px;">
+        <a href="#contact" class="mac-folder-link" data-draggable>
           <div class="mac-folder-icon"></div>
           <span>Contact</span>
         </a>
+        </div>
 
         <!-- Bottom Center: macOS Dock -->
         <nav class="macos-dock" aria-label="macOS Dock">
@@ -133,11 +137,11 @@
             </span>
             <span class="dock-text">Work</span>
           </a>
-          <a href="#achievements" class="dock-item" data-label="Achievements">
+          <a href="#achievements" class="dock-item" data-label="Focus">
             <span class="dock-app-icon dock-achievements">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
             </span>
-            <span class="dock-text">Achievements</span>
+            <span class="dock-text">Focus</span>
           </a>
           <a href="#about" class="dock-item" data-label="About">
             <span class="dock-app-icon dock-about">
@@ -148,8 +152,8 @@
           </a>
           <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Meeting+with+Kagan+Mert" target="_blank" rel="noreferrer" class="dock-item" data-label="Book a Meeting">
             <span class="dock-app-icon dock-calendar">
-              <span class="dock-cal-top">DEC</span>
-              <span class="dock-cal-num">18</span>
+              <span class="dock-cal-top" id="dock-cal-month">ARA</span>
+              <span class="dock-cal-num" id="dock-cal-day">18</span>
             </span>
             <span class="dock-text">Book a Meeting</span>
           </a>
@@ -204,6 +208,7 @@
     <section class="row-section row-press" id="press">
       <div class="container">
         <h2 class="section-heading">In the press</h2>
+        <p class="section-note">Konsept alıntılar — gerçek bir yayın değil.</p>
       </div>
       <div class="press-carousel-wrap">
         <div class="press-track">
@@ -315,7 +320,7 @@
               <h3>macOS Desktop Portfolio</h3>
               <p>An interactive macOS-inspired desktop portfolio with draggable widgets built using HTML, CSS, and JavaScript.</p>
             </div>
-            <a href="https://github.com/leokagan?tab=repositories" target="_blank" rel="noreferrer" class="work-link">GitHub →</a>
+            <a href="https://github.com/leokagan/tasarim_odevi_2026" target="_blank" rel="noreferrer" class="work-link">GitHub →</a>
           </article>
         </div>
       </div>
@@ -372,9 +377,6 @@
           <a href="https://www.linkedin.com/in/ka%C4%9Fan-m-651673440/" target="_blank" rel="noreferrer" class="app-logo" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
           </a>
-          <a href="mailto:kaganmert@example.com" class="app-logo" aria-label="Mail">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          </a>
         </div>
       </div>
 
@@ -382,7 +384,6 @@
         <div class="footer-text-links">
           <a href="https://github.com/leokagan" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/ka%C4%9Fan-m-651673440/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="mailto:kaganmert@example.com">Mail</a>
         </div>
         <div class="footer-copy">© 2026 Kağan Mert</div>
       </div>

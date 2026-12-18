@@ -1,4 +1,8 @@
 // 1. Live Clock & Calendar (Navbar + Analog Wall Clock + Calendar Widget)
+const TR_DAYS = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+const TR_MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+const TR_MONTHS_LONG = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+
 function updateDateTime() {
   const now = new Date();
   const navEl = document.getElementById("nav-datetime");
@@ -7,28 +11,19 @@ function updateDateTime() {
   const hourHand = document.getElementById("clock-hour");
   const minuteHand = document.getElementById("clock-minute");
   const secondHand = document.getElementById("clock-second");
+  const dockMonth = document.getElementById("dock-cal-month");
+  const dockDay = document.getElementById("dock-cal-day");
 
-  const navDate = now.toLocaleDateString("en-US", {
-    day: "numeric",
-    month: "short",
-    weekday: "short",
-  });
-  const navTime = now.toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
 
-  if (navEl) navEl.textContent = `${navDate} · ${navTime}`;
-  if (calWeekday) {
-    const dayName = now
-      .toLocaleDateString("en-US", { weekday: "short" })
-      .toUpperCase();
-    calWeekday.textContent = `${dayName} ${now.getDate()}`;
+  if (navEl) {
+    navEl.textContent = `${now.getDate()} ${TR_MONTHS[now.getMonth()]} ${TR_DAYS[now.getDay()]} · ${hh}:${mm}`;
   }
-  if (calMonth) {
-    calMonth.textContent = now.toLocaleDateString("en-US", { month: "long" });
-  }
+  if (calWeekday) calWeekday.textContent = `${TR_DAYS[now.getDay()].toLocaleUpperCase("tr-TR")} ${now.getDate()}`;
+  if (calMonth) calMonth.textContent = TR_MONTHS_LONG[now.getMonth()];
+  if (dockMonth) dockMonth.textContent = TR_MONTHS[now.getMonth()].toLocaleUpperCase("tr-TR");
+  if (dockDay) dockDay.textContent = String(now.getDate());
 
   const seconds = now.getSeconds();
   const minutes = now.getMinutes();
@@ -73,13 +68,13 @@ setInterval(updateDateTime, 1000);
 
 // 2. Live Bursa Weather (Open-Meteo API)
 function mapWeatherCode(code) {
-  if (code === 0) return { icon: "☀️", desc: "Clear" };
-  if (code <= 3) return { icon: "⛅", desc: "Partly Cloudy" };
-  if (code <= 48) return { icon: "🌫️", desc: "Foggy" };
-  if (code <= 67) return { icon: "🌧️", desc: "Rainy" };
-  if (code <= 77) return { icon: "❄️", desc: "Snowy" };
-  if (code <= 82) return { icon: "🌦️", desc: "Showers" };
-  return { icon: "⛈️", desc: "Stormy" };
+  if (code === 0) return { icon: "☀️", desc: "Açık" };
+  if (code <= 3) return { icon: "⛅", desc: "Parçalı bulutlu" };
+  if (code <= 48) return { icon: "🌫️", desc: "Sisli" };
+  if (code <= 67) return { icon: "🌧️", desc: "Yağmurlu" };
+  if (code <= 77) return { icon: "❄️", desc: "Karlı" };
+  if (code <= 82) return { icon: "🌦️", desc: "Sağanak" };
+  return { icon: "⛈️", desc: "Fırtına" };
 }
 
 async function fetchBursaWeather() {
@@ -99,13 +94,13 @@ async function fetchBursaWeather() {
 
     if (tempEl) tempEl.textContent = `${Math.round(current.temperature)}°`;
     if (iconEl) iconEl.textContent = mapped.icon;
-    if (descEl) descEl.textContent = mapped.desc.replace(" · Bursa", "");
+    if (descEl) descEl.textContent = mapped.desc;
 
     if (weekEl && data.daily) {
       weekEl.innerHTML = "";
       data.daily.time.slice(0, 7).forEach((dateStr, i) => {
-        const d = new Date(dateStr);
-        const dayName = d.toLocaleDateString("en-US", { weekday: "short" }).slice(0, 2);
+        const d = new Date(`${dateStr}T12:00:00`);
+        const dayName = TR_DAYS[d.getDay()];
         const dayIcon = mapWeatherCode(data.daily.weathercode[i]).icon;
         const dayTemp = Math.round(data.daily.temperature_2m_max[i]);
 
@@ -118,11 +113,11 @@ async function fetchBursaWeather() {
   } catch {
     if (tempEl) tempEl.textContent = "14°";
     if (iconEl) iconEl.textContent = "⛅";
-    if (descEl) descEl.textContent = "Partly Cloudy";
+    if (descEl) descEl.textContent = "Parçalı bulutlu";
     if (weekEl) {
       const fallback = [
-        ["Fr", "⛅", 14], ["Sa", "☀️", 16], ["Su", "☀️", 17],
-        ["Mo", "⛅", 15], ["Tu", "🌧️", 12], ["We", "⛅", 13], ["Th", "☀️", 15]
+        ["Cum", "⛅", 14], ["Cmt", "☀️", 16], ["Paz", "☀️", 17],
+        ["Pzt", "⛅", 15], ["Sal", "🌧️", 12], ["Çar", "⛅", 13], ["Per", "☀️", 15]
       ];
       weekEl.innerHTML = fallback
         .map(([d, ic, t]) => `<div class="weather-day-col"><span class="weather-day-name">${d}</span><span>${ic}</span><span class="weather-day-temp">${t}°</span></div>`)
@@ -188,7 +183,22 @@ if (spotifyBtn && spotifyBar) {
 // 4. Draggable Widgets & Folders inside Desktop Stage
 const stage = document.getElementById("desktop-stage");
 const draggables = document.querySelectorAll("[data-draggable]");
+const desktopLayout = window.matchMedia("(min-width: 1101px)");
 let topZ = 20;
+
+function clearDragStyles() {
+  draggables.forEach((el) => {
+    el.style.left = "";
+    el.style.top = "";
+    el.style.right = "";
+    el.style.zIndex = "";
+    el.classList.remove("is-dragging");
+  });
+}
+
+desktopLayout.addEventListener("change", () => {
+  if (!desktopLayout.matches) clearDragStyles();
+});
 
 draggables.forEach((el) => {
   let startX = 0;
@@ -200,6 +210,7 @@ draggables.forEach((el) => {
 
   el.addEventListener("pointerdown", (e) => {
     if (e.target.closest("button")) return;
+    if (!desktopLayout.matches) return;
     dragging = true;
     hasMoved = false;
     topZ += 1;
