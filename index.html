@@ -63,14 +63,15 @@
           </div>
           <div class="spotify-body">
             <div class="spotify-cover">
-              <img src="images/amateur-cover.jpg" alt="Manifest - Amateur Cover" draggable="false" />
+              <img src="images/amywinehouse.jpeg" alt="Amy Winehouse - Back to Black Cover" draggable="false" />
             </div>
             <div class="spotify-info">
-              <div class="spotify-track" id="spotify-track">Amateur</div>
-              <div class="spotify-artist">Manifest</div>
+              <div class="spotify-track" id="spotify-track">Back to Black</div>
+              <div class="spotify-artist">Amy Winehouse</div>
             </div>
             <button class="spotify-btn" id="spotify-toggle" type="button" aria-label="Play or Pause">▶</button>
           </div>
+          <audio id="spotify-audio" src="audio/back-to-black.m4a" preload="metadata"></audio>
           <div class="spotify-progress">
             <div class="spotify-bar" id="spotify-bar"></div>
           </div>
@@ -257,35 +258,144 @@
       </div>
     </section>
 
-    <!-- ROW 5: Scroll-Triggered Stacked Folders -->
-    <section class="row-folders-scroll" id="folders-stack">
-      <div class="folders-sticky-stage">
-        <div class="stack-folder" data-step="1">
-          <div class="stack-folder-tab">01 · C++ &amp; Vibe Coding</div>
-          <div class="stack-folder-body">
-            <h3>Modern Applications &amp; Problem Solving</h3>
-            <p>Building modern, fast, and innovative applications with C++, HTML, CSS, JavaScript, and iOS Development (Swift).</p>
+    <!-- ROW 5: Pillar Stack Folders (inspired by elenagonci.com/#pillar-stack) -->
+    <section class="pillar-stack" id="folders-stack">
+      <!-- Folder 1: C++ -->
+      <div class="pillar-card" style="z-index: 10;">
+        <div class="pillar-tab-bar">
+          <div class="pillar-tab-base"></div>
+          <div class="pillar-tab-curve"></div>
+          <span class="pillar-tab-label">C++</span>
+        </div>
+        <div class="pillar-surface">
+          <div class="pillar-inner">
+            <p class="pillar-eyebrow">Goal nº1</p>
+            <div class="pillar-grid">
+              <div class="pillar-left">
+                <h2>Systems programming and algorithmic thinking.</h2>
+                <p>Building strong engineering foundations with C and C++ through structured problem solving, data structures, and console applications.</p>
+              </div>
+              <div class="pillar-note-wrap">
+                <div class="pillar-note">
+                  <div class="pillar-note-top"></div>
+                  <div class="pillar-note-body pillar-note-media">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80" alt="C++ Programming" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="stack-folder" data-step="2">
-          <div class="stack-folder-tab">02 · Artificial Intelligence</div>
-          <div class="stack-folder-body">
-            <h3>AI-Powered Solutions</h3>
-            <p>Working with artificial intelligence, LLMs, and smart systems to solve real-world problems.</p>
+      </div>
+
+      <!-- Folder 2: Vibe Coding -->
+      <div class="pillar-card" style="z-index: 11;">
+        <div class="pillar-tab-bar">
+          <div class="pillar-tab-base"></div>
+          <div class="pillar-tab-curve"></div>
+          <span class="pillar-tab-label">Vibe Coding</span>
+        </div>
+        <div class="pillar-surface">
+          <div class="pillar-inner">
+            <p class="pillar-eyebrow">Goal nº2</p>
+            <div class="pillar-grid">
+              <div class="pillar-left">
+                <h2>Turning ideas into polished web and iOS apps.</h2>
+                <p>Rapidly designing and shipping interactive interfaces with HTML, CSS, JavaScript, SwiftUI, and AI-assisted development workflows.</p>
+              </div>
+              <div class="pillar-note-wrap">
+                <div class="pillar-note">
+                  <div class="pillar-note-top"></div>
+                  <div class="pillar-note-body pillar-note-media">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Vibe Coding" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="stack-folder" data-step="3">
-          <div class="stack-folder-tab">03 · Cloud &amp; Linux Systems</div>
-          <div class="stack-folder-body">
-            <h3>AWS &amp; Server Infrastructure</h3>
-            <p>Building and managing scalable cloud infrastructure with AWS, Cloud Computing, Linux, and server systems.</p>
+      </div>
+
+      <!-- Folder 3 -->
+      <div class="pillar-card" style="z-index: 12;">
+        <div class="pillar-tab-bar">
+          <div class="pillar-tab-base"></div>
+          <div class="pillar-tab-curve"></div>
+          <span class="pillar-tab-label">AI Systems</span>
+        </div>
+        <div class="pillar-surface">
+          <div class="pillar-inner">
+            <p class="pillar-eyebrow">Goal nº3</p>
+            <div class="pillar-grid">
+              <div class="pillar-left">
+                <h2>AI-powered solutions for real-world problems.</h2>
+                <p>Exploring artificial intelligence, LLMs, and AI-assisted development workflows to build smart, practical applications.</p>
+              </div>
+              <div class="pillar-note-wrap">
+                <div class="pillar-note">
+                  <div class="pillar-note-top"></div>
+                  <div class="pillar-note-body pillar-note-media">
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80" alt="AI Systems" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="stack-folder" data-step="4">
-          <div class="stack-folder-tab">04 · Cybersecurity</div>
-          <div class="stack-folder-body">
-            <h3>System &amp; Network Security</h3>
-            <p>Understanding cybersecurity and system security principles to build resilient and secure software.</p>
+      </div>
+
+      <!-- Folder 4 -->
+      <div class="pillar-card" style="z-index: 13;">
+        <div class="pillar-tab-bar">
+          <div class="pillar-tab-base"></div>
+          <div class="pillar-tab-curve"></div>
+          <span class="pillar-tab-label">Cloud &amp; Linux</span>
+        </div>
+        <div class="pillar-surface">
+          <div class="pillar-inner">
+            <p class="pillar-eyebrow">Goal nº4</p>
+            <div class="pillar-grid">
+              <div class="pillar-left">
+                <h2>AWS, Linux, and reliable server infrastructure.</h2>
+                <p>Learning how modern applications run in production by mastering Linux fundamentals, server systems, and cloud computing.</p>
+              </div>
+              <div class="pillar-note-wrap">
+                <div class="pillar-note">
+                  <div class="pillar-note-top"></div>
+                  <div class="pillar-note-body pillar-note-media">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80" alt="Cloud and Linux" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Folder 5 -->
+      <div class="pillar-card" style="z-index: 14;">
+        <div class="pillar-tab-bar">
+          <div class="pillar-tab-base"></div>
+          <div class="pillar-tab-curve"></div>
+          <span class="pillar-tab-label">Cybersecurity</span>
+        </div>
+        <div class="pillar-surface">
+          <div class="pillar-inner">
+            <p class="pillar-eyebrow">Goal nº5</p>
+            <div class="pillar-grid">
+              <div class="pillar-left">
+                <h2>System and network security fundamentals.</h2>
+                <p>Studying cybersecurity principles to understand threats, protect infrastructure, and write more resilient software.</p>
+              </div>
+              <div class="pillar-note-wrap">
+                <div class="pillar-note">
+                  <div class="pillar-note-top"></div>
+                  <div class="pillar-note-body pillar-note-media">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80" alt="Cybersecurity" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -354,11 +464,11 @@
             <div class="window-spacer"></div>
           </div>
           <div class="window-body">
-            <p>I'm an aspiring Software Engineer passionate about technology, programming, and building innovative solutions.</p>
-            <p>Currently expanding my knowledge in C++, Vibe coding (HTML, CSS, JavaScript, iOS Development), Artificial Intelligence, AWS, Cloud Computing, Linux, Server Systems, and Cybersecurity.</p>
-            <p>I enjoy learning new technologies, developing projects, solving problems, and exploring how different areas of software engineering work together.</p>
-            <p>My goal is to become a versatile engineer capable of building modern applications, developing AI-powered solutions, managing cloud infrastructure, and understanding system security.</p>
-            <p>Always learning, experimenting, and improving my skills through hands-on projects.</p>
+            <p>I'm an aspiring software engineer passionate about technology, programming, and exploring new innovations.</p>
+            <p>Currently expanding my knowledge and skills in C++, HTML, CSS, JavaScript, iOS Development, Artificial Intelligence, AWS, Cloud Computing, Linux, Server Systems, and Cybersecurity.</p>
+            <p>I enjoy learning new technologies, building projects, solving problems, and exploring how different areas of technology work together.</p>
+            <p>My goal is to become a versatile software engineer capable of developing modern applications, building AI-powered solutions, managing cloud infrastructure, and understanding cybersecurity.</p>
+            <p>I'm always eager to learn, experiment, create, and improve myself through hands-on projects and continuous learning.</p>
           </div>
         </div>
       </div>

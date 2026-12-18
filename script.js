@@ -128,54 +128,40 @@ async function fetchBursaWeather() {
 
 fetchBursaWeather();
 
-// 3. Interactive Spotify Mini Player (with Web Audio API playback)
+// 3. Interactive Spotify Mini Player (Real Audio Playback: 1:18 - 2:00)
 const spotifyBtn = document.getElementById("spotify-toggle");
 const spotifyBar = document.getElementById("spotify-bar");
-let isPlaying = false;
-let progress = 38;
-let spotifyTimer = null;
-let audioCtx = null;
-let noteTimer = null;
+const spotifyAudio = document.getElementById("spotify-audio");
+const CLIP_START = 78; // 1:18
+const CLIP_END = 120;  // 2:00
 
-function playBeatStep(step) {
-  if (!audioCtx) return;
-  const now = audioCtx.currentTime;
-  const notes = [261.63, 329.63, 392.0, 523.25];
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(notes[step % notes.length], now);
-  gain.gain.setValueAtTime(0.08, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start(now);
-  osc.stop(now + 0.36);
-}
+if (spotifyBtn && spotifyBar && spotifyAudio) {
+  spotifyBar.style.width = "0%";
 
-if (spotifyBtn && spotifyBar) {
+  spotifyAudio.addEventListener("timeupdate", () => {
+    if (spotifyAudio.currentTime >= CLIP_END) {
+      spotifyAudio.pause();
+      spotifyAudio.currentTime = CLIP_START;
+      spotifyBtn.textContent = "▶";
+      spotifyBar.style.width = "0%";
+      return;
+    }
+    const elapsed = Math.max(0, spotifyAudio.currentTime - CLIP_START);
+    const pct = Math.min(100, (elapsed / (CLIP_END - CLIP_START)) * 100);
+    spotifyBar.style.width = `${pct}%`;
+  });
+
   spotifyBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    isPlaying = !isPlaying;
-    spotifyBtn.textContent = isPlaying ? "❚❚" : "▶";
-
-    if (isPlaying) {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (spotifyAudio.paused) {
+      if (spotifyAudio.currentTime < CLIP_START || spotifyAudio.currentTime >= CLIP_END) {
+        spotifyAudio.currentTime = CLIP_START;
       }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      let step = 0;
-      playBeatStep(step++);
-      noteTimer = setInterval(() => playBeatStep(step++), 450);
-      spotifyTimer = setInterval(() => {
-        progress = progress >= 100 ? 0 : progress + 1.5;
-        spotifyBar.style.width = `${progress}%`;
-      }, 400);
+      spotifyAudio.play();
+      spotifyBtn.textContent = "❚❚";
     } else {
-      clearInterval(spotifyTimer);
-      clearInterval(noteTimer);
+      spotifyAudio.pause();
+      spotifyBtn.textContent = "▶";
     }
   });
 }
@@ -261,30 +247,3 @@ draggables.forEach((el) => {
     }
   });
 });
-
-// 5. Scroll-Triggered Stacked Folders (Row 5)
-const foldersSection = document.getElementById("folders-stack");
-const stackFolders = document.querySelectorAll(".stack-folder");
-
-function updateFolderStack() {
-  if (!foldersSection || stackFolders.length === 0) return;
-
-  const rect = foldersSection.getBoundingClientRect();
-  const scrollable = foldersSection.offsetHeight - window.innerHeight;
-  if (scrollable <= 0) return;
-
-  const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
-
-  stackFolders.forEach((folder, idx) => {
-    const threshold = idx * 0.22;
-    if (progress >= threshold) {
-      folder.classList.add("is-visible");
-    } else {
-      folder.classList.remove("is-visible");
-    }
-  });
-}
-
-window.addEventListener("scroll", updateFolderStack, { passive: true });
-window.addEventListener("resize", updateFolderStack);
-updateFolderStack();
