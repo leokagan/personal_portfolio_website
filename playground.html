@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playground Terminal — Kağan Mert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .playground-page {
+      min-height: 100vh;
+      background-color: #fafafa;
+      background-image: radial-gradient(#c7c7cc 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-dock {
+      position: static;
+      transform: none;
+      margin-bottom: 48px;
+    }
+
+    .terminal-wrap {
+      position: absolute;
+      top: 130px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, 94vw);
+      z-index: 10;
+    }
+
+    .terminal-titlebar {
+      height: 40px;
+      padding: 0 16px;
+      background: #232326;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .terminal-titlebar:active {
+      cursor: grabbing;
+    }
+
+    .postit-note {
+      position: absolute;
+      top: 140px;
+      right: 36px;
+      width: 190px;
+      padding: 18px 16px;
+      background: #fff3a1;
+      color: #1d1d1f;
+      border-radius: 4px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+      transform: rotate(2.5deg);
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      z-index: 15;
+    }
+
+    .postit-note:active {
+      cursor: grabbing;
+    }
+
+    .terminal-window {
+      border-radius: 16px;
+      background: #141416;
+      color: #f5f5f7;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .terminal-title {
+      font-size: 12px;
+      color: #a1a1a6;
+    }
+
+    .terminal-body {
+      padding: 20px 22px;
+      min-height: 360px;
+      max-height: 62vh;
+      overflow-y: auto;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .term-line {
+      margin-bottom: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .term-muted {
+      color: #8e8e93;
+    }
+
+    .term-accent {
+      color: #32d74b;
+    }
+
+    .term-cmd {
+      color: #64d2ff;
+    }
+
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .term-prompt {
+      color: #32d74b;
+      flex-shrink: 0;
+    }
+
+    .term-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: inherit;
+      caret-color: #32d74b;
+    }
+  </style>
+</head>
+<body class="playground-page">
+  <!-- Top Center: Same macOS Dock -->
+  <nav class="macos-dock top-dock" aria-label="macOS Dock">
+    <a href="index.html#home" class="dock-item" data-label="Home">
+      <span class="dock-app-icon dock-home">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      </span>
+      <span class="dock-text">Home</span>
+    </a>
+    <a href="index.html#work" class="dock-item" data-label="Work">
+      <span class="dock-app-icon dock-files">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="#2f80ed"><path d="M3 6a2 2 0 0 1 2-2h4.2a2 2 0 0 1 1.4.58l1.2 1.2a1 1 0 0 0 .7.29H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>
+      </span>
+      <span class="dock-text">Work</span>
+    </a>
+    <a href="index.html#achievements" class="dock-item" data-label="Achievements">
+      <span class="dock-app-icon dock-achievements">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+      </span>
+      <span class="dock-text">Focus</span>
+    </a>
+    <a href="index.html#about" class="dock-item" data-label="About">
+      <span class="dock-app-icon dock-about">
+        <span class="dock-notes-top"></span>
+        <span class="dock-notes-lines"></span>
+      </span>
+      <span class="dock-text">About</span>
+    </a>
+    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Meeting+with+Kagan+Mert" target="_blank" rel="noreferrer" class="dock-item" data-label="Book a Meeting">
+      <span class="dock-app-icon dock-calendar">
+        <span class="dock-cal-top">DEC</span>
+        <span class="dock-cal-num">18</span>
+      </span>
+      <span class="dock-text">Book a Meeting</span>
+    </a>
+    <a href="index.html#contact" class="dock-item" data-label="Contact">
+      <span class="dock-app-icon dock-contact">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      </span>
+      <span class="dock-text">Contact</span>
+    </a>
+  </nav>
+
+  <!-- Post-it Note -->
+  <div class="postit-note" id="postit-note">
+    Developers use the terminal.
+  </div>
+
+  <!-- Center: macOS Terminal Window -->
+  <main class="terminal-wrap" id="terminal-wrap">
+    <div class="terminal-window" id="terminal-window">
+      <div class="terminal-titlebar">
+        <div class="window-lights">
+          <span class="light red"></span>
+          <span class="light yellow"></span>
+          <span class="light green"></span>
+        </div>
+        <div class="terminal-title">kagan@macbook — -zsh</div>
+        <div class="window-spacer"></div>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="term-line term-muted">Welcome to Kağan Mert's Playground Terminal.</div>
+        <div class="term-line term-muted">Type <span class="term-accent">help</span> to see available navigation commands.</div>
+        <div id="terminal-output"></div>
+        <div class="term-input-row">
+          <span class="term-prompt">kagan@macbook ~ %</span>
+          <input type="text" id="terminal-input" class="term-input" autocomplete="off" autofocus aria-label="Terminal command input" />
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const input = document.getElementById("terminal-input");
+    const output = document.getElementById("terminal-output");
+    const body = document.getElementById("terminal-body");
+
+    const routes = {
+      home: "index.html#home",
+      focus: "index.html#achievements",
+      press: "index.html#press",
+      goals: "index.html#folders-stack",
+      work: "index.html#work",
+      about: "index.html#about",
+      contact: "index.html#contact",
+    };
+
+    function printLine(html, className = "") {
+      const div = document.createElement("div");
+      div.className = `term-line ${className}`;
+      div.innerHTML = html;
+      output.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    body.addEventListener("click", () => input.focus());
+
+    // Draggable Terminal & Post-it
+    function makeDraggable(el, handle = el) {
+      let startX = 0, startY = 0, origLeft = 0, origTop = 0, dragging = false;
+      handle.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        handle.setPointerCapture(e.pointerId);
+        const rect = el.getBoundingClientRect();
+        el.style.transform = el.classList.contains("postit-note") ? "rotate(2.5deg)" : "none";
+        el.style.right = "auto";
+        el.style.left = `${rect.left}px`;
+        el.style.top = `${rect.top}px`;
+        origLeft = rect.left;
+        origTop = rect.top;
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+      handle.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        el.style.left = `${Math.max(8, Math.min(origLeft + dx, window.innerWidth - el.offsetWidth - 8))}px`;
+        el.style.top = `${Math.max(8, Math.min(origTop + dy, window.innerHeight - el.offsetHeight - 8))}px`;
+      });
+      const stop = () => { dragging = false; };
+      handle.addEventListener("pointerup", stop);
+      handle.addEventListener("pointercancel", stop);
+    }
+
+    const termWrap = document.getElementById("terminal-wrap");
+    const termHandle = document.querySelector(".terminal-titlebar");
+    const postit = document.getElementById("postit-note");
+    if (termWrap && termHandle) makeDraggable(termWrap, termHandle);
+    if (postit) makeDraggable(postit);
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const raw = input.value.trim();
+      const cmd = raw.toLowerCase();
+      input.value = "";
+
+      if (!raw) return;
+      printLine(`<span class="term-prompt">kagan@macbook ~ %</span> ${raw}`);
+
+      if (cmd === "help") {
+        printLine("Available commands:", "term-accent");
+        printLine("  <span class='term-cmd'>home</span>     → Go to Desktop Hero");
+        printLine("  <span class='term-cmd'>focus</span>    → Go to Focus & Learning");
+        printLine("  <span class='term-cmd'>press</span>    → Go to In the press");
+        printLine("  <span class='term-cmd'>goals</span>    → Go to Stacked Folders");
+        printLine("  <span class='term-cmd'>work</span>     → Go to Venture studio & portfolio work");
+        printLine("  <span class='term-cmd'>about</span>    → Go to about me.txt");
+        printLine("  <span class='term-cmd'>contact</span>  → Go to Footer & Contact");
+        printLine("  <span class='term-cmd'>clear</span>    → Clear terminal output");
+      } else if (cmd === "clear") {
+        output.innerHTML = "";
+      } else if (routes[cmd]) {
+        printLine(`Navigating to <span class="term-cmd">${cmd}</span>...`);
+        setTimeout(() => {
+          window.location.href = routes[cmd];
+        }, 300);
+      } else {
+        printLine(`zsh: command not found: ${raw}. Type <span class="term-accent">help</span> for commands.`, "term-muted");
+      }
+    });
+  </script>
+</body>
+</html>

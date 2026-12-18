@@ -1,0 +1,1235 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f7f7f8;
+  --text: #000000;
+  --muted: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.09);
+  --folder-blue: #4da3ff;
+  --folder-blue-dark: #2f80ed;
+  --radius: 16px;
+  --container-max: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ROW 1: Thin White macOS Navbar */
+.macos-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 36px;
+  padding: 0 20px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-km {
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+}
+
+.brand-name {
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.nav-datetime {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #1d1d1f;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ROW 2: macOS Desktop Hero */
+.row-desktop {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+.desktop-stage {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 36px);
+  min-height: max(640px, calc(100vh - 36px));
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.02) 0%, transparent 60%),
+    #ffffff;
+}
+
+.hero-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding: 24px;
+  text-align: center;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #000000;
+}
+
+/* Draggable Widgets (Apple Widget Style) */
+.widget {
+  position: absolute;
+  width: 224px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  z-index: 10;
+  transition: box-shadow 0.2s ease;
+}
+
+.widget:active,
+.widget.is-dragging {
+  cursor: grabbing;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+  z-index: 30;
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.widget-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff3b30;
+}
+
+.weather-dot {
+  background: #ffffff;
+}
+
+.spotify-dot {
+  background: #1db954;
+}
+
+.widget-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ff3b30;
+}
+
+/* Apple Analog Wall Clock Widget */
+.widget-clock {
+  width: 152px;
+  height: 152px;
+  padding: 12px;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+}
+
+.analog-clock {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #f5f5f7;
+  border: 2px solid #e5e5ea;
+}
+
+.clock-mark {
+  position: absolute;
+  background: #1d1d1f;
+  border-radius: 2px;
+}
+
+.mark-12 { width: 2px; height: 8px; top: 5px; left: 50%; transform: translateX(-50%); }
+.mark-6  { width: 2px; height: 8px; bottom: 5px; left: 50%; transform: translateX(-50%); }
+.mark-3  { width: 8px; height: 2px; right: 5px; top: 50%; transform: translateY(-50%); }
+.mark-9  { width: 8px; height: 2px; left: 5px; top: 50%; transform: translateY(-50%); }
+
+.clock-hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 999px;
+}
+
+.hour-hand {
+  width: 3.5px;
+  height: 28%;
+  background: #1d1d1f;
+  margin-left: -1.75px;
+}
+
+.minute-hand {
+  width: 2.5px;
+  height: 38%;
+  background: #1d1d1f;
+  margin-left: -1.25px;
+}
+
+.second-hand {
+  width: 1.5px;
+  height: 42%;
+  background: #ff9500;
+  margin-left: -0.75px;
+}
+
+.clock-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff9500;
+  transform: translate(-50%, -50%);
+}
+
+/* Apple Monthly Calendar Widget */
+.widget-calendar {
+  width: 152px;
+  height: 152px;
+  padding: 10px 11px;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cal-widget-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.cal-widget-weekday {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #ff3b30;
+  letter-spacing: 0.03em;
+}
+
+.cal-widget-month {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.cal-grid-days,
+.cal-grid-dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 1px;
+}
+
+.cal-grid-days span {
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.cal-grid-dates span {
+  font-size: 8.5px;
+  font-weight: 500;
+  line-height: 15px;
+  border-radius: 50%;
+  color: #1d1d1f;
+}
+
+.cal-grid-dates span.is-today {
+  background: #ff3b30;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Apple Weekly Weather Widget */
+.widget-weather {
+  width: 280px;
+  height: 152px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #1d6fe3 0%, #5ca9fb 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.widget-weather .widget-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+}
+
+.weather-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.weather-right-now {
+  text-align: right;
+}
+
+.weather-icon {
+  font-size: 22px;
+}
+
+.weather-temp {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.weather-desc {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.weather-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  text-align: center;
+}
+
+.weather-day-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+}
+
+.weather-day-name {
+  opacity: 0.85;
+  font-weight: 600;
+}
+
+.weather-day-temp {
+  font-weight: 700;
+}
+
+/* Apple/Spotify Dark Widget */
+.widget-spotify {
+  width: 280px;
+  height: 152px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #1c1c1e 0%, #2c2c2e 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.widget-spotify .widget-label {
+  color: #1db954;
+}
+
+.spotify-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spotify-cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1db954, #14833b);
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.spotify-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.spotify-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.spotify-track {
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spotify-artist {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.spotify-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #000000;
+  font-size: 11px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.spotify-progress {
+  margin-top: 8px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.spotify-bar {
+  width: 38%;
+  height: 100%;
+  background: #1db954;
+  transition: width 0.4s linear;
+}
+
+/* Apple Photos Widget */
+.widget-photo {
+  padding: 0;
+  width: 152px;
+  height: 152px;
+  overflow: hidden;
+}
+
+.widget-photo-frame {
+  width: 100%;
+  height: 100%;
+}
+
+.widget-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.widget-photo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 10px 8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* Right: 5 Draggable macOS Folders */
+.mac-folder-link {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 74px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #1d1d1f;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  z-index: 15;
+  transition: transform 0.2s ease;
+}
+
+.mac-folder-link:hover {
+  transform: translateY(-2px);
+}
+
+.mac-folder-link.is-dragging {
+  cursor: grabbing;
+  z-index: 30;
+}
+
+.mac-folder-icon {
+  position: relative;
+  width: 56px;
+  height: 42px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #74b9ff 0%, var(--folder-blue-dark) 100%);
+  box-shadow: 0 6px 14px rgba(47, 128, 237, 0.25);
+}
+
+.mac-folder-icon::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 24px;
+  height: 8px;
+  border-radius: 5px 5px 0 0;
+  background: #6ab0ff;
+}
+
+/* Bottom Center: macOS Dock */
+.macos-dock {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow: var(--shadow-md);
+  z-index: 25;
+}
+
+.dock-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  border-radius: 14px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: bottom center;
+}
+
+.dock-item:hover {
+  transform: scale(1.28) translateY(-8px);
+}
+
+.dock-text {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(29, 29, 31, 0.88);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.dock-item:hover .dock-text {
+  opacity: 1;
+  transform: translateX(-50%) scale(0.78);
+}
+
+.dock-app-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  position: relative;
+}
+
+.dock-home {
+  background: linear-gradient(180deg, #34c759 0%, #248a3d 100%);
+}
+
+.dock-files {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.dock-achievements {
+  background: linear-gradient(180deg, #ff9f0a 0%, #ff6b00 100%);
+}
+
+.dock-about {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  justify-content: flex-start;
+}
+
+.dock-notes-top {
+  width: 100%;
+  height: 11px;
+  background: linear-gradient(180deg, #ffd60a 0%, #f5c200 100%);
+}
+
+.dock-notes-lines {
+  width: 70%;
+  height: 2px;
+  margin-top: 7px;
+  background: #d1d1d6;
+  box-shadow: 0 6px 0 #d1d1d6, 0 12px 0 #d1d1d6;
+}
+
+.dock-calendar {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  justify-content: flex-start;
+}
+
+.dock-cal-top {
+  width: 100%;
+  background: #ff3b30;
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 13px;
+  letter-spacing: 0.05em;
+}
+
+.dock-cal-num {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1d1d1f;
+  line-height: 27px;
+}
+
+.dock-contact {
+  background: linear-gradient(180deg, #32ade6 0%, #007aff 100%);
+}
+
+.dock-text {
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Shared Section Layout */
+.row-section {
+  padding: 96px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+  margin: 0 0 44px;
+  text-align: center;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* ROW 3: Achievements */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.achievement-img-wrap {
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.achievement-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.achievement-card:hover .achievement-img-wrap img {
+  transform: scale(1.04);
+}
+
+.achievement-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.achievement-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* ROW 4: In the press Carousel */
+.row-press {
+  overflow: hidden;
+}
+
+.press-carousel-wrap {
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 0;
+}
+
+.press-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: press-scroll 28s linear infinite;
+}
+
+.press-carousel-wrap:hover .press-track {
+  animation-play-state: paused;
+}
+
+.press-card {
+  width: 320px;
+  flex-shrink: 0;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.press-outlet {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.press-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #2c2c2e;
+}
+
+@keyframes press-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ROW 5: Scroll-Triggered Stacked Folders */
+.row-folders-scroll {
+  position: relative;
+  height: 260vh;
+  background: #fafafa;
+  border-bottom: 1px solid var(--border);
+}
+
+.folders-sticky-stage {
+  position: sticky;
+  top: 36px;
+  height: calc(100vh - 36px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+.stack-folder {
+  position: absolute;
+  width: 98vw;
+  height: 86vh;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  transform: translateY(110vh) scale(0.95);
+  opacity: 0;
+}
+
+.stack-folder.is-visible {
+  opacity: 1;
+}
+
+.stack-folder[data-step="1"].is-visible {
+  transform: translateY(-24px) scale(0.94);
+  z-index: 1;
+}
+
+.stack-folder[data-step="2"].is-visible {
+  transform: translateY(-8px) scale(0.96);
+  z-index: 2;
+}
+
+.stack-folder[data-step="3"].is-visible {
+  transform: translateY(8px) scale(0.98);
+  z-index: 3;
+}
+
+.stack-folder[data-step="4"].is-visible {
+  transform: translateY(24px) scale(1);
+  z-index: 4;
+}
+
+.stack-folder-tab {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 12px 12px 0 0;
+  background: var(--folder-blue);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 20px;
+  transform: translateY(-100%);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.stack-folder-body {
+  padding: 48px 56px;
+}
+
+.stack-folder-body h3 {
+  margin: 0 0 14px;
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.stack-folder-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  max-width: 640px;
+}
+
+/* ROW 6: Venture studio & portfolio work */
+.work-list {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.work-list hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 26px 0;
+}
+
+.work-item {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.work-meta {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.work-content h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.work-content p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.work-link {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+.work-link:hover {
+  background: var(--surface);
+}
+
+/* ROW 7: The Playground & about me.txt */
+.playground-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 52px;
+  flex-wrap: wrap;
+}
+
+.playground-word {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.playground-folder {
+  position: relative;
+  width: 92px;
+  height: 68px;
+  cursor: pointer;
+}
+
+.playground-folder-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: #4da3ff;
+}
+
+.playground-folder-back::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 36px;
+  height: 10px;
+  border-radius: 6px 6px 0 0;
+  background: #4da3ff;
+}
+
+.playground-thumbs {
+  position: absolute;
+  inset: 6px 8px;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+}
+
+.playground-thumbs img {
+  width: 34px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+  transition: transform 0.25s ease;
+}
+
+.playground-thumbs img:nth-child(1) {
+  transform: rotate(-10deg) translateX(6px);
+}
+.playground-thumbs img:nth-child(2) {
+  transform: translateY(-4px);
+  z-index: 2;
+}
+.playground-thumbs img:nth-child(3) {
+  transform: rotate(10deg) translateX(-6px);
+}
+
+.playground-folder:hover .playground-thumbs img:nth-child(1) {
+  transform: rotate(-16deg) translate(-8px, -12px);
+}
+.playground-folder:hover .playground-thumbs img:nth-child(2) {
+  transform: translateY(-18px) scale(1.06);
+}
+.playground-folder:hover .playground-thumbs img:nth-child(3) {
+  transform: rotate(16deg) translate(8px, -12px);
+}
+
+.playground-folder-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  border-radius: 8px 8px 10px 10px;
+  background: linear-gradient(180deg, #74b9ff 0%, #2f80ed 100%);
+  z-index: 3;
+  box-shadow: 0 6px 16px rgba(47, 128, 237, 0.25);
+}
+
+/* macOS about me.txt Window */
+.macos-window {
+  max-width: 680px;
+  margin: 0 auto;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.window-titlebar {
+  height: 38px;
+  padding: 0 14px;
+  background: #f3f3f5;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.window-lights {
+  display: flex;
+  gap: 7px;
+}
+
+.light {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.light.red { background: #ff5f56; }
+.light.yellow { background: #ffbd2e; }
+.light.green { background: #27c93f; }
+
+.window-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: #3a3a3c;
+}
+
+.window-spacer {
+  width: 47px;
+}
+
+.window-body {
+  padding: 26px 28px;
+  font-size: 15px;
+  color: #1d1d1f;
+}
+
+.window-body p {
+  margin: 0 0 14px;
+}
+
+.window-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ROW 8: Footer */
+.row-footer {
+  padding: 48px 0;
+  background: #ffffff;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.footer-app-icons {
+  display: flex;
+  gap: 10px;
+}
+
+.app-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.app-logo:hover {
+  transform: translateY(-2px);
+  background: #000000;
+  color: #ffffff;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+.footer-text-links {
+  display: flex;
+  gap: 18px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.footer-text-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .achievements-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .desktop-folders {
+    right: 16px;
+    gap: 12px;
+  }
+
+  .widget {
+    width: 196px;
+  }
+}
+
+@media (max-width: 680px) {
+  .desktop-stage {
+    min-height: 760px;
+  }
+
+  .hero-center {
+    align-items: flex-start;
+    padding-top: 44px;
+  }
+
+  .desktop-folders {
+    flex-direction: row;
+    top: auto;
+    bottom: 92px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    gap: 10px;
+  }
+
+  .mac-folder-link {
+    width: 56px;
+    font-size: 10px;
+  }
+
+  .mac-folder-icon {
+    width: 44px;
+    height: 32px;
+  }
+
+  .macos-dock {
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    gap: 4px;
+    padding: 6px 8px;
+  }
+
+  .dock-text {
+    display: none;
+  }
+
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .work-link {
+    justify-self: start;
+  }
+
+  .footer-right {
+    text-align: left;
+  }
+
+  .footer-text-links {
+    justify-content: flex-start;
+  }
+}
