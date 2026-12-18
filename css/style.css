@@ -1223,6 +1223,7 @@ a {
   border: 1px solid rgba(0, 0, 0, 0.12);
   box-shadow: var(--shadow-md);
   overflow: hidden;
+  cursor: url("../assets/images/about-cursor.png") 16 16, auto;
 }
 
 .window-titlebar {

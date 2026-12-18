@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <!-- ROW 1: Thin White macOS Navbar -->
@@ -62,16 +62,16 @@
             <span class="widget-label">Spotify</span>
           </div>
           <div class="spotify-body">
-            <div class="spotify-cover">
-              <img src="images/amywinehouse.jpeg" alt="Amy Winehouse - Back to Black Cover" draggable="false" />
-            </div>
+            <a href="pages/stage.html" class="spotify-cover" title="Open Live Stage">
+              <img src="assets/images/amywinehouse.jpeg" alt="Amy Winehouse - Back to Black Cover" draggable="false" />
+            </a>
             <div class="spotify-info">
               <div class="spotify-track" id="spotify-track">Back to Black</div>
               <div class="spotify-artist">Amy Winehouse</div>
             </div>
             <button class="spotify-btn" id="spotify-toggle" type="button" aria-label="Play or Pause">▶</button>
           </div>
-          <audio id="spotify-audio" src="audio/back-to-black.m4a" preload="metadata"></audio>
+          <audio id="spotify-audio" src="assets/audio/back-to-black.m4a" preload="metadata"></audio>
           <div class="spotify-progress">
             <div class="spotify-bar" id="spotify-bar"></div>
           </div>
@@ -94,9 +94,8 @@
 
         <div class="widget widget-photo" data-draggable>
           <div class="widget-photo-frame">
-            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80" alt="Kağan Mert Workspace" draggable="false" />
+            <img src="assets/images/kagan-photo.jpg" alt="Kağan Mert" draggable="false" />
           </div>
-          <div class="widget-photo-caption">Workspace · 2026</div>
         </div>
         </div>
 
@@ -441,7 +440,7 @@
       <div class="container">
         <div class="playground-header">
           <span class="playground-word">the</span>
-          <a href="playground.html" class="playground-folder" title="Open Playground Terminal">
+          <a href="pages/playground.html" class="playground-folder" title="Open Playground Terminal">
             <div class="playground-folder-back"></div>
             <div class="playground-thumbs">
               <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=200&q=80" alt="Coding" />
@@ -500,7 +499,7 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
 

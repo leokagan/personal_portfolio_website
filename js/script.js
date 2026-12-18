@@ -195,7 +195,8 @@ draggables.forEach((el) => {
   let hasMoved = false;
 
   el.addEventListener("pointerdown", (e) => {
-    if (e.target.closest("button")) return;
+    const interactive = e.target.closest("button, a");
+    if (interactive && interactive !== el) return;
     if (!desktopLayout.matches) return;
     dragging = true;
     hasMoved = false;
