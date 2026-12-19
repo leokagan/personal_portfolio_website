@@ -248,3 +248,22 @@ draggables.forEach((el) => {
     }
   });
 });
+
+// 5. Row 6 Work Items Smooth Scroll Reveal
+const workItems = document.querySelectorAll(".work-item");
+if ("IntersectionObserver" in window && workItems.length) {
+  const workObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          workObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  workItems.forEach((item) => workObserver.observe(item));
+} else {
+  workItems.forEach((item) => item.classList.add("is-revealed"));
+}

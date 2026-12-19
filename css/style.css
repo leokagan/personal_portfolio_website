@@ -550,22 +550,37 @@ a {
 
 .mac-folder-icon {
   position: relative;
-  width: 56px;
-  height: 42px;
-  border-radius: 7px;
-  background: linear-gradient(180deg, #74b9ff 0%, var(--folder-blue-dark) 100%);
-  box-shadow: 0 6px 14px rgba(47, 128, 237, 0.25);
+  width: 62px;
+  height: 46px;
+  border-radius: 4px 8px 8px 8px;
+  background: linear-gradient(180deg, #8cc8ff 0%, #4da3ff 32%, #2b7de9 100%);
+  border: 1px solid rgba(21, 90, 175, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 16px rgba(47, 128, 237, 0.26);
 }
 
 .mac-folder-icon::before {
   content: "";
   position: absolute;
-  top: -6px;
-  left: 0;
-  width: 24px;
+  top: -7px;
+  left: -1px;
+  width: 26px;
   height: 8px;
-  border-radius: 5px 5px 0 0;
-  background: #6ab0ff;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #b8deff 0%, #7ec0ff 100%);
+  border: 1px solid rgba(21, 90, 175, 0.25);
+  border-bottom: none;
+}
+
+.mac-folder-icon::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
 }
 
 /* Bottom Center: macOS Dock */
@@ -713,7 +728,7 @@ a {
 
 .section-heading {
   margin: 0 0 44px;
-  text-align: center;
+  text-align: left;
   font-size: clamp(1.75rem, 3.2vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -725,6 +740,32 @@ a {
   font-size: 13px;
   color: var(--muted);
 }
+
+/* Row 2 Entrance Animation */
+@keyframes desktop-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.row-desktop .hero-center,
+.row-desktop .widget,
+.row-desktop .mac-folder-link,
+.row-desktop .macos-dock {
+  animation: desktop-reveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.row-desktop .widget:nth-child(2) { animation-delay: 0.08s; }
+.row-desktop .widget:nth-child(3) { animation-delay: 0.14s; }
+.row-desktop .widget:nth-child(4) { animation-delay: 0.2s; }
+.row-desktop .widget:nth-child(5) { animation-delay: 0.26s; }
+.row-desktop .mac-folder-link { animation-delay: 0.18s; }
+.row-desktop .macos-dock { animation-delay: 0.24s; }
 
 /* ROW 3: Achievements */
 .achievements-grid {
@@ -774,6 +815,12 @@ a {
 /* ROW 4: In the press Carousel */
 .row-press {
   overflow: hidden;
+}
+
+.press-disclaimer {
+  margin: -34px 0 32px;
+  font-size: 12.5px;
+  color: var(--muted);
 }
 
 .press-carousel-wrap {
@@ -1089,6 +1136,14 @@ a {
   grid-template-columns: 150px 1fr auto;
   align-items: center;
   gap: 20px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-item.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .work-meta {
@@ -1133,34 +1188,36 @@ a {
 }
 
 .playground-word {
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
   font-weight: 700;
   letter-spacing: -0.04em;
 }
 
 .playground-folder {
+  display: block;
+  flex-shrink: 0;
   position: relative;
-  width: 92px;
-  height: 68px;
+  width: 124px;
+  height: 90px;
   cursor: pointer;
 }
 
 .playground-folder-back {
   position: absolute;
   inset: 0;
-  border-radius: 10px;
-  background: #4da3ff;
+  border-radius: 4px 12px 12px 12px;
+  background: #8e8e93;
 }
 
 .playground-folder-back::before {
   content: "";
   position: absolute;
-  top: -8px;
+  top: -10px;
   left: 0;
-  width: 36px;
-  height: 10px;
-  border-radius: 6px 6px 0 0;
-  background: #4da3ff;
+  width: 48px;
+  height: 12px;
+  border-radius: 7px 10px 0 0;
+  background: #8e8e93;
 }
 
 .playground-thumbs {
@@ -1172,10 +1229,10 @@ a {
 }
 
 .playground-thumbs img {
-  width: 34px;
-  height: 44px;
+  width: 44px;
+  height: 58px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 7px;
   border: 2px solid #ffffff;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
   transition: transform 0.25s ease;
@@ -1207,11 +1264,11 @@ a {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 44px;
-  border-radius: 8px 8px 10px 10px;
-  background: linear-gradient(180deg, #74b9ff 0%, #2f80ed 100%);
+  height: 58px;
+  border-radius: 10px 10px 12px 12px;
+  background: linear-gradient(180deg, #b5b5ba 0%, #7c7c82 100%);
   z-index: 3;
-  box-shadow: 0 6px 16px rgba(47, 128, 237, 0.25);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
 }
 
 /* macOS about me.txt Window */
