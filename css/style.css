@@ -46,8 +46,7 @@ a {
 
 /* ROW 1: Thin White macOS Navbar */
 .macos-navbar {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 100;
   height: 36px;
   padding: 0 20px;
@@ -504,6 +503,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
 }
 
@@ -594,12 +594,13 @@ a {
   gap: 8px;
   padding: 8px 12px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(0, 0, 0, 0.09);
   box-shadow: var(--shadow-md);
-  z-index: 25;
+  z-index: 120;
+  max-width: calc(100vw - 24px);
 }
 
 .dock-item {
@@ -1413,7 +1414,17 @@ a {
   .hero-center {
     position: relative;
     inset: auto;
-    padding: 28px 8px 12px;
+    width: min(560px, 100%);
+    margin: 0 auto 14px;
+    padding: 28px 20px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 24px;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .desktop-widgets,
@@ -1440,33 +1451,56 @@ a {
   }
 
   .desktop-widgets .widget-clock,
-  .desktop-widgets .widget-calendar {
-    width: 100% !important;
-    height: auto !important;
-    aspect-ratio: 1;
-  }
-
   .desktop-widgets .widget-spotify,
   .desktop-widgets .widget-weather {
-    grid-column: 1 / -1;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 148px;
+    display: none;
   }
 
+  .desktop-widgets .widget-calendar,
   .desktop-widgets .widget-photo {
-    grid-column: 1 / -1;
-    width: min(200px, 100%) !important;
-    height: 168px !important;
+    width: 100% !important;
+    height: 150px !important;
+    aspect-ratio: auto;
+    border-radius: 22px;
+  }
+
+  .desktop-widgets .widget-calendar {
+    justify-content: center;
+    align-items: flex-start;
+    padding: 18px 20px;
+  }
+
+  .desktop-widgets .cal-widget-header {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    gap: 4px;
+  }
+
+  .desktop-widgets .cal-widget-weekday {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .desktop-widgets .cal-widget-month {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .desktop-widgets .cal-grid-days,
+  .desktop-widgets .cal-grid-dates {
+    display: none;
   }
 
   .desktop-folders {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px 12px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: center;
+    gap: 16px 12px;
     width: min(560px, 100%);
-    margin: 16px auto 0;
+    margin: 36px auto 0;
     pointer-events: auto;
   }
 
@@ -1483,6 +1517,13 @@ a {
 @media (max-width: 960px) {
   .achievements-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+
+  .achievement-img-wrap {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 10px;
   }
 }
 
@@ -1516,10 +1557,6 @@ a {
   .stack-folder[data-step="2"].is-visible { transform: translate(-50%, calc(-50% + 10px)) scale(0.96); }
   .stack-folder[data-step="3"].is-visible { transform: translate(-50%, calc(-50% - 8px)) scale(0.98); }
   .stack-folder[data-step="4"].is-visible { transform: translate(-50%, calc(-50% - 26px)) scale(1); }
-
-  .achievements-grid {
-    grid-template-columns: 1fr;
-  }
 
   .work-item {
     grid-template-columns: 1fr;
