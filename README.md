@@ -35,13 +35,7 @@ Bu proje, **2026 Web Tasarım Ödevi** kapsamında **HTML5, CSS3 ve Vanilla Java
 
 ---
 
-## Kurulum ve Çalıştırma
-
-Herhangi bir derleme veya paket yöneticisi gerektirmez. `index.html` dosyasını tarayıcıda açmanız yeterlidir:
-
-```bash
-open index.html
-```
+https://leokagan.github.io/personal_portfolio_website/
 
 ---
 
