@@ -11,11 +11,11 @@ Bu proje, **2026 Web Tasarım Ödevi** kapsamında **HTML5, CSS3 ve Vanilla Java
 ## Öne Çıkan Özellikler
 
 - **macOS Masaüstü (Hero):** Canlı tarih/saat gösteren ince üst menü çubuğu, ortalanmış başlık, 5 adet sürüklenebilir masaüstü klasörü ve üzerine gelince büyüyen etkileşimli macOS Dock.
-- **Apple Tarzı Sürüklenebilir Widget'lar:**
+
   - **Analog Duvar Saati:** Gerçek zamanlı çalışan akrep, yelkovan ve saniye ibresi.
   - **Aylık Takvim:** Bugünün tarihi vurgulu aylık takvim grid'i.
   - **Bursa Haftalık Hava Durumu:** Open-Meteo API üzerinden canlı çekilen anlık ve 7 günlük hava tahmini.
-  - **Spotify Mini Oynatıcı:** *Manifest - Amateur* albüm kapağı ve Web Audio API ile ses çalma.
+  - **Spotify Mini Oynatıcı:** albüm kapağı ve Web Audio API ile ses çalma.
   - **Fotoğraf Widget'ı:** Sürüklenebilir Apple Photos tarzı kart.
 - **Focus & Learning:** Temel mühendislik ve odak alanlarını gösteren 4 sütunlu responsive grid.
 - **In the Press:** Kendi kendine yatay kayan (marquee) basın kartları.
