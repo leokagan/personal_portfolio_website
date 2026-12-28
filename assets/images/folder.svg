@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 372">
+  <defs>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#62c6f8"/>
+      <stop offset="0.72" stop-color="#7ad4fd"/>
+      <stop offset="1" stop-color="#62bfee"/>
+    </linearGradient>
+  </defs>
+  <!-- Back panel and tab -->
+  <path fill="#93ddff" d="M0 26Q0 0 26 0H132C166 0 156 37 188 37H448Q474 37 474 63V200H0Z"/>
+  <!-- Front panel -->
+  <path fill="url(#front)" d="M0 85Q0 59 26 59H448Q474 59 474 85V358Q474 372 460 372H14Q0 372 0 358Z"/>
+  <!-- Bottom folds -->
+  <g fill="#4aa9da" opacity="0.6">
+    <rect y="333" width="474" height="2"/>
+    <rect y="346" width="474" height="2"/>
+    <rect y="359" width="474" height="2"/>
+  </g>
+</svg>
