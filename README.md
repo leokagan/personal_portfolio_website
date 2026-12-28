@@ -15,7 +15,7 @@ Bu proje, **2026 Web Tasarım Ödevi** kapsamında **HTML5, CSS3 ve Vanilla Java
   - **Analog Duvar Saati:** Gerçek zamanlı çalışan akrep, yelkovan ve saniye ibresi.
   - **Aylık Takvim:** Bugünün tarihi vurgulu aylık takvim grid'i.
   - **Bursa Haftalık Hava Durumu:** Open-Meteo API üzerinden canlı çekilen anlık ve 7 günlük hava tahmini.
-  - **Spotify Mini Oynatıcı:** albüm kapağı ve Web Audio API ile ses çalma.
+  - **Spotify Mini Oynatıcı:** *Amy Winehouse - Back to Black* albüm kapağı ve HTML5 `<audio>` ile ses çalma.
   - **Fotoğraf Widget'ı:** Sürüklenebilir Apple Photos tarzı kart.
 - **Focus & Learning:** Temel mühendislik ve odak alanlarını gösteren 4 sütunlu responsive grid.
 - **In the Press:** Kendi kendine yatay kayan (marquee) basın kartları.
@@ -30,7 +30,7 @@ Bu proje, **2026 Web Tasarım Ödevi** kapsamında **HTML5, CSS3 ve Vanilla Java
 
 - **HTML5**
 - **CSS3** (CSS Grid, Flexbox, `clamp()`, `@keyframes`, Sticky Positioning)
-- **JavaScript (ES6+)** (Pointer Events API, Web Audio API, Fetch API)
+- **JavaScript (ES6+)** (Pointer Events API, HTML5 Audio, Fetch API)
 - **Open-Meteo API** (Canlı Bursa hava durumu verileri)
 
 ---

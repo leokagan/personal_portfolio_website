@@ -15,7 +15,7 @@ This project is a personal portfolio website inspired by the macOS desktop exper
   - **Analog Wall Clock:** Real-time ticking hour, minute, and second hands.
   - **Monthly Calendar:** Full month grid with the current day highlighted.
   - **Bursa Weekly Weather:** Live current temperature and 7-day forecast powered by the Open-Meteo API.
-  - **Spotify Mini Player:**  album cover and Web Audio API playback.
+  - **Spotify Mini Player:** *Amy Winehouse - Back to Black* album cover and HTML5 `<audio>` playback.
   - **Photo Widget:** Draggable Apple Photos-style card.
 - **Focus & Learning:** 4-column responsive grid highlighting core engineering areas.
 - **In the Press:** Auto-scrolling horizontal marquee carousel.
@@ -30,7 +30,7 @@ This project is a personal portfolio website inspired by the macOS desktop exper
 
 - **HTML5**
 - **CSS3** (CSS Grid, Flexbox, `clamp()`, `@keyframes`, Sticky Positioning)
-- **JavaScript (ES6+)** (Pointer Events API, Web Audio API, Fetch API)
+- **JavaScript (ES6+)** (Pointer Events API, HTML5 Audio, Fetch API)
 - **Open-Meteo API** (Live Bursa weather data)
 
 ---

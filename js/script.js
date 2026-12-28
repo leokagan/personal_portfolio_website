@@ -128,12 +128,12 @@ async function fetchBursaWeather() {
 
 fetchBursaWeather();
 
-// 3. Interactive Spotify Mini Player (Real Audio Playback: 1:18 - 2:00)
+// 3. Interactive Spotify Mini Player (Real Audio Playback)
 const spotifyBtn = document.getElementById("spotify-toggle");
 const spotifyBar = document.getElementById("spotify-bar");
 const spotifyAudio = document.getElementById("spotify-audio");
-const CLIP_START = 78; // 1:18
-const CLIP_END = 120;  // 2:00
+const CLIP_START = 0;
+const CLIP_END = 23.5; // abc.m4a is about 23.8 s long
 
 if (spotifyBtn && spotifyBar && spotifyAudio) {
   spotifyBar.style.width = "0%";
@@ -149,6 +149,12 @@ if (spotifyBtn && spotifyBar && spotifyAudio) {
     const elapsed = Math.max(0, spotifyAudio.currentTime - CLIP_START);
     const pct = Math.min(100, (elapsed / (CLIP_END - CLIP_START)) * 100);
     spotifyBar.style.width = `${pct}%`;
+  });
+
+  spotifyAudio.addEventListener("ended", () => {
+    spotifyAudio.currentTime = CLIP_START;
+    spotifyBtn.textContent = "▶";
+    spotifyBar.style.width = "0%";
   });
 
   spotifyBtn.addEventListener("click", (e) => {
