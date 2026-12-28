@@ -11,11 +11,11 @@ This project is a personal portfolio website inspired by the macOS desktop exper
 ## Key Features
 
 - **macOS Desktop Hero:** Thin menu bar with live date & time, centered hero title, 5 draggable desktop folders, and an interactive macOS Dock with hover magnification and tooltips.
-- **Apple-Style Draggable Widgets:**
+
   - **Analog Wall Clock:** Real-time ticking hour, minute, and second hands.
   - **Monthly Calendar:** Full month grid with the current day highlighted.
   - **Bursa Weekly Weather:** Live current temperature and 7-day forecast powered by the Open-Meteo API.
-  - **Spotify Mini Player:** *Manifest - Amateur* album cover and Web Audio API playback.
+  - **Spotify Mini Player:**  album cover and Web Audio API playback.
   - **Photo Widget:** Draggable Apple Photos-style card.
 - **Focus & Learning:** 4-column responsive grid highlighting core engineering areas.
 - **In the Press:** Auto-scrolling horizontal marquee carousel.
